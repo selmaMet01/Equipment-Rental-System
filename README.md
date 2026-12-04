@@ -1,1 +1,1 @@
-# Equipment-Rental-System
+# Snap-Rent
