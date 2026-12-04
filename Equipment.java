@@ -5,7 +5,7 @@ public class Equipment {
     private double dailyRate;
     private String status;
 
-    public Equipment(String id, String name, double dailyRate, String status) {
+    public Equipment(String id, String name, double dailyRate) {
         this.id = id;
         this.name = name;
         this.dailyRate = dailyRate;
@@ -31,4 +31,3 @@ public class Equipment {
     public void setStatus(String status) {
         this.status = status;
     }
-}
