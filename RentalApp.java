@@ -1,7 +1,15 @@
 import java.util.Scanner;
 
 public class RentalApp {
-
+   
+    static Equipment[] equipmentList = {
+        new Equipment("E01", "Digital Camera", 500.00),
+        new Equipment("E02", "Laptop", 700.00),
+        new Equipment("E03", "Projector", 400.00),
+        new Equipment("E04", "Bluetooth Speaker", 250.00),
+        new Equipment("E05", "Electric Drill", 200.00)
+    };
+    
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
