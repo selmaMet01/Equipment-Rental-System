@@ -1,7 +1,7 @@
 import java.util.Scanner;
 
 public class RentalApp {
-   
+
     static Equipment[] equipmentList = {
         new Equipment("E01", "Digital Camera", 500.00),
         new Equipment("E02", "Laptop", 700.00),
@@ -9,7 +9,7 @@ public class RentalApp {
         new Equipment("E04", "Bluetooth Speaker", 250.00),
         new Equipment("E05", "Electric Drill", 200.00)
     };
-    
+
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
@@ -33,7 +33,7 @@ public class RentalApp {
             switch (choice) {
 
                 case 1:
-                    System.out.println("View Equipment selected.");
+                    viewEquipment();
                     break;
 
                 case 2:
@@ -51,5 +51,24 @@ public class RentalApp {
         } while (choice != 3);
 
         scanner.close();
+    }
+
+    public static void viewEquipment() {
+
+        System.out.println("\n========== EQUIPMENT INVENTORY ==========");
+
+        System.out.printf("%-8s %-22s %-15s %-12s%n",
+                "ID", "Equipment", "Daily Rate", "Status");
+
+        for (Equipment item : equipmentList) {
+
+            System.out.printf("%-8s %-22s ₱%-14.2f %-12s%n",
+                    item.getId(),
+                    item.getName(),
+                    item.getDailyRate(),
+                    item.getStatus());
+        }
+
+        System.out.println("=========================================");
     }
 }
