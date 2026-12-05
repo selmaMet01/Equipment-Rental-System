@@ -12,6 +12,14 @@ public class Equipment {
         this.status = "Available";
     }
 
+    public void displayInfo() {
+        System.out.println("Equipment ID: " + id);
+        System.out.println("Equipment Name: " + name);
+        System.out.println("Daily Rate: PHP" + dailyRate);
+        System.out.println("Status:" + status);
+        System.out.println("------------------------------");
+    }
+
     public String getId() {
         return id;
     }
