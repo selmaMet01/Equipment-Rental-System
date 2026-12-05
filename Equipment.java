@@ -1,4 +1,4 @@
-public class Equipment {
+public class Equipment implements Rentable {
 
     private String id;
     private String name;
@@ -38,5 +38,15 @@ public class Equipment {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    @Override 
+    public void rent(int days) {
+        status = "Rented";
+    }
+
+    @Override 
+    public void returnItem() {
+        status = "Avaolable";
     }
 }
