@@ -124,22 +124,21 @@ public class RentalApp {
             return;
         }
 
-        Rentable rentable = selectedEquipment;
-        rentable.rent(days);
-
-        double dailyRate = selectedEquipment.getDailyRate();
-
-        double extraCharge = selectedEquipment.getExtraCharge();
-
-        double total = selectedEquipment.calculateFee(days);
-
-        displayRentalSummary(
-                selectedEquipment,
-                days,
-                dailyRate,
-                extraCharge,
-                total
-        );
+      Rentable rentable = selectedEquipment;
+      rentable.rent(days);
+      
+         double extraCharge = selectedEquipment.getExtraCharge();
+         double totalFee = selectedEquipment.calculateFee(days);
+      
+         System.out.println("\nEquipment successfully rented!");
+         System.out.println("Equipment: " + selectedEquipment.getName());
+         System.out.println("Days: " + days);
+         
+         System.out.printf("Daily Rate: PHP %.2f%n", selectedEquipment.getDailyRate());
+         System.out.printf("Extra Charge: PHP %.2f%n", extraCharge);
+         System.out.printf("Total Rental Fee: PHP %.2f%n", totalFee);
+      
+      System.out.println("Status: " + selectedEquipment.getStatus());
     }
 
     public static void displayRentalSummary(
