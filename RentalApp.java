@@ -125,9 +125,44 @@ public class RentalApp {
         Rentable rentable = selectedEquipment;
         rentable.rent(days);
 
-        System.out.println("\nEquipment successfully rented!");
-        System.out.println("Equipment: " + selectedEquipment.getName());
-        System.out.println("Days: " + days);
-        System.out.println("Status: " + selectedEquipment.getStatus());
+        double dailyRate = selectedEquipment.getDailyRate();
+
+        double extraCharge = selectedEquipment.getExtraCharge();
+
+        double total = selectedEquipment.calculateFee(days);
+
+        displayRentalSummary(
+                selectedEquipment,
+                days,
+                dailyRate,
+                extraCharge,
+                total
+        );
+    }
+
+    public static void displayRentalSummary(
+            Equipment item,
+            int days,
+            double dailyRate,
+            double extraCharge,
+            double total) {
+
+        System.out.println("\n========== RENTAL SUMMARY ==========");
+
+        System.out.println("Equipment Name : " + item.getName());
+        System.out.println("Equipment ID   : " + item.getId());
+        System.out.println("Rental Days    : " + days);
+
+        System.out.printf("Daily Rate     : ₱%.2f%n", dailyRate);
+        System.out.printf("Extra Charge   : ₱%.2f%n", extraCharge);
+
+        System.out.println("------------------------------------");
+
+        System.out.printf("Total Fee      : ₱%.2f%n", total);
+
+        System.out.println("Status         : " + item.getStatus());
+
+        System.out.println("====================================");
+        System.out.println("Rental successful!");
     }
 }
