@@ -1,4 +1,4 @@
-public class Equipment implements Rentable {
+public abstract class Equipment implements Rentable {
 
     private String id;
     private String name;
@@ -39,6 +39,10 @@ public class Equipment implements Rentable {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public abstract double calculateFee(int days);
+
+    public abstract double getExtraCharge();
 
     @Override 
     public void rent(int days) {
