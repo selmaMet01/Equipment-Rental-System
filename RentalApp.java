@@ -28,14 +28,14 @@ public class RentalApp {
 
             System.out.print("Enter your choice: ");
 
-            if (!scanner.hasNextInt()) {
+            String input = scanner.nextLine().trim();
+
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
                 System.out.println("Invalid input! Please enter a number.");
-                scanner.nextLine();
                 continue;
             }
-
-            choice = scanner.nextInt();
-            scanner.nextLine();
 
             switch (choice) {
 
@@ -101,21 +101,23 @@ public class RentalApp {
             return;
         }
 
-        if (selectedEquipment.getStatus().equals("Rented")) {
-            System.out.println("This equipment is already rented!");
-            return;
-        }
+        if (!selectedEquipment.isAvailable()) {
+          System.out.println("This equipment is already rented!");
+          return;
+         }
 
-        System.out.print("Enter number of rental days: ");
-
-        if (!scanner.hasNextInt()) {
-            System.out.println("Invalid input! Please enter a valid number.");
-            scanner.nextLine();
-            return;
-        }
-
-        int days = scanner.nextInt();
-        scanner.nextLine();
+         System.out.print("Enter number of rental days: ");
+         
+         String inputDays = scanner.nextLine().trim();
+         
+         int days;
+         
+         try {
+             days = Integer.parseInt(inputDays);
+         } catch (NumberFormatException e) {
+             System.out.println("Invalid input! Please enter a whole number.");
+             return;
+         }
 
         if (days < 1) {
             System.out.println("Rental days must be at least 1.");
