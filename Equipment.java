@@ -42,11 +42,13 @@ public class Equipment implements Rentable {
 
     @Override 
     public void rent(int days) {
-        status = "Rented";
+        if(status.equals("Available")) {
+            status = "Rented";
+        }
     }
 
     @Override 
     public void returnItem() {
-        status = "Avaolable";
+        status = "Available";
     }
 }
