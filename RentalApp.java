@@ -69,11 +69,11 @@ public class RentalApp {
 
         for (Equipment item : equipmentList) {
 
-            System.out.printf("%-8s %-22s ₱%-14.2f %-12s%n",
-                    item.getId(),
-                    item.getName(),
-                    item.getDailyRate(),
-                    item.getStatus());
+            System.out.printf("%-8s %-22s PHP %-11.2f %-12s%n",
+                item.getId(),
+                item.getName(),
+                item.getDailyRate(),
+                item.getStatus());
         }
 
         System.out.println("=========================================");
