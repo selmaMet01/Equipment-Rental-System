@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class RentalApp {
@@ -102,43 +103,41 @@ public class RentalApp {
         }
 
         if (!selectedEquipment.isAvailable()) {
-          System.out.println("This equipment is currently rented and not available for rent.");
-          return;
-         }
+            System.out.println("This equipment is currently rented and not available for rent.");
+            return;
+        }
 
-         System.out.print("Enter number of rental days: ");
-         
-         String inputDays = scanner.nextLine().trim();
-         
-         int days;
-         
-         try {
-             days = Integer.parseInt(inputDays);
-         } catch (NumberFormatException e) {
-             System.out.println("Invalid input! Please enter a whole number.");
-             return;
-         }
+        System.out.print("Enter number of rental days: ");
+
+        String inputDays = scanner.nextLine().trim();
+
+        int days;
+
+        try {
+            days = Integer.parseInt(inputDays);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input! Please enter a whole number.");
+            return;
+        }
 
         if (days < 1) {
             System.out.println("Rental days must be at least 1.");
             return;
         }
 
-      Rentable rentable = selectedEquipment;
-      rentable.rent(days);
-      
-         double extraCharge = selectedEquipment.getExtraCharge();
-         double totalFee = selectedEquipment.calculateFee(days);
-      
-         System.out.println("\nEquipment successfully rented!");
-         System.out.println("Equipment: " + selectedEquipment.getName());
-         System.out.println("Days: " + days);
-         
-         System.out.printf("Daily Rate: PHP %.2f%n", selectedEquipment.getDailyRate());
-         System.out.printf("Extra Charge: PHP %.2f%n", extraCharge);
-         System.out.printf("Total Rental Fee: PHP %.2f%n", totalFee);
-      
-      System.out.println("Status: " + selectedEquipment.getStatus());
+        Rentable rentable = selectedEquipment;
+        rentable.rent(days);
+
+        double extraCharge = selectedEquipment.getExtraCharge();
+        double totalFee = selectedEquipment.calculateFee(days);
+
+        displayRentalSummary(
+            selectedEquipment,
+            days,
+            selectedEquipment.getDailyRate(),
+            extraCharge,
+            totalFee
+        );
     }
 
     public static void displayRentalSummary(
@@ -154,12 +153,12 @@ public class RentalApp {
         System.out.println("Equipment ID   : " + item.getId());
         System.out.println("Rental Days    : " + days);
 
-        System.out.printf("Daily Rate     : ₱%.2f%n", dailyRate);
-        System.out.printf("Extra Charge   : ₱%.2f%n", extraCharge);
+        System.out.printf("Daily Rate     : PHP %.2f%n", dailyRate);
+        System.out.printf("Extra Charge   : PHP %.2f%n", extraCharge);
 
         System.out.println("------------------------------------");
 
-        System.out.printf("Total Fee      : ₱%.2f%n", total);
+        System.out.printf("Total Fee      : PHP %.2f%n", total);
 
         System.out.println("Status         : " + item.getStatus());
 
