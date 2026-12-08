@@ -40,6 +40,10 @@ public abstract class Equipment implements Rentable {
         this.status = status;
     }
 
+    public boolean isAvailable() {
+        return status.equals("Available");
+    }
+
     public abstract double calculateFee(int days);
 
     public abstract double getExtraCharge();

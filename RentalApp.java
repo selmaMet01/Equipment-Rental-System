@@ -102,7 +102,7 @@ public class RentalApp {
         }
 
         if (!selectedEquipment.isAvailable()) {
-          System.out.println("This equipment is already rented!");
+          System.out.println("This equipment is currently rented and not available for rent.");
           return;
          }
 
