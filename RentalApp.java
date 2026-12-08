@@ -108,14 +108,16 @@ public class RentalApp {
 
         System.out.print("Enter number of rental days: ");
 
-        if (!scanner.hasNextInt()) {
-            System.out.println("Invalid input! Please enter a valid number.");
-            scanner.nextLine();
+        String inputDays = scanner.nextLine().trim();
+
+        int days;
+
+        try {
+            days = Integer.parseInt(inputDays);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input! Please enter a whole number.");
             return;
         }
-
-        int days = scanner.nextInt();
-        scanner.nextLine();
 
         if (days < 1) {
             System.out.println("Rental days must be at least 1.");
@@ -124,10 +126,17 @@ public class RentalApp {
 
         Rentable rentable = selectedEquipment;
         rentable.rent(days);
+        double extraCharge = selectedEquipment.getExtraCharge();
+        double totalFee = selectedEquipment.calculateFee(days);
 
         System.out.println("\nEquipment successfully rented!");
         System.out.println("Equipment: " + selectedEquipment.getName());
         System.out.println("Days: " + days);
+        
+        System.out.printf("Daily Rate: PHP %.2f%n", selectedEquipment.getDailyRate());
+        System.out.printf("Extra Charge: PHP %.2f%n", extraCharge);
+        System.out.printf("Total Rental Fee: PHP %.2f%n", totalFee);
+
         System.out.println("Status: " + selectedEquipment.getStatus());
     }
 }
