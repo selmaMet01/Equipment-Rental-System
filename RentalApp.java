@@ -101,8 +101,8 @@ public class RentalApp {
             return;
         }
 
-        if (selectedEquipment.getStatus().equals("Rented")) {
-            System.out.println("This equipment is already rented!");
+        if (!selectedEquipment.isAvailable()) {
+            System.out.println("This equipment is currently rented and not available for rent.");
             return;
         }
 
