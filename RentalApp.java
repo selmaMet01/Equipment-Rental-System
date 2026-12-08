@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class RentalApp {
@@ -28,14 +29,14 @@ public class RentalApp {
 
             System.out.print("Enter your choice: ");
 
-            if (!scanner.hasNextInt()) {
+            String input = scanner.nextLine().trim();
+
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
                 System.out.println("Invalid input! Please enter a number.");
-                scanner.nextLine();
                 continue;
             }
-
-            choice = scanner.nextInt();
-            scanner.nextLine();
 
             switch (choice) {
 
@@ -126,17 +127,42 @@ public class RentalApp {
 
         Rentable rentable = selectedEquipment;
         rentable.rent(days);
+
         double extraCharge = selectedEquipment.getExtraCharge();
         double totalFee = selectedEquipment.calculateFee(days);
 
-        System.out.println("\nEquipment successfully rented!");
-        System.out.println("Equipment: " + selectedEquipment.getName());
-        System.out.println("Days: " + days);
-        
-        System.out.printf("Daily Rate: PHP %.2f%n", selectedEquipment.getDailyRate());
-        System.out.printf("Extra Charge: PHP %.2f%n", extraCharge);
-        System.out.printf("Total Rental Fee: PHP %.2f%n", totalFee);
+        displayRentalSummary(
+            selectedEquipment,
+            days,
+            selectedEquipment.getDailyRate(),
+            extraCharge,
+            totalFee
+        );
+    }
 
-        System.out.println("Status: " + selectedEquipment.getStatus());
+    public static void displayRentalSummary(
+            Equipment item,
+            int days,
+            double dailyRate,
+            double extraCharge,
+            double total) {
+
+        System.out.println("\n========== RENTAL SUMMARY ==========");
+
+        System.out.println("Equipment Name : " + item.getName());
+        System.out.println("Equipment ID   : " + item.getId());
+        System.out.println("Rental Days    : " + days);
+
+        System.out.printf("Daily Rate     : PHP %.2f%n", dailyRate);
+        System.out.printf("Extra Charge   : PHP %.2f%n", extraCharge);
+
+        System.out.println("------------------------------------");
+
+        System.out.printf("Total Fee      : PHP %.2f%n", total);
+
+        System.out.println("Status         : " + item.getStatus());
+
+        System.out.println("====================================");
+        System.out.println("Rental successful!");
     }
 }
