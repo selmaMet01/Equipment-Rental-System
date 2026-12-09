@@ -20,11 +20,12 @@ public class RentalApp {
         do {
 
             System.out.println("\n==============================");
-            System.out.println("       WELCOME TO SNAPRENT");
-            System.out.println("==============================");
+            System.out.println("WELCOME TO SNAPRENT");
+            System.out.println("================================");
             System.out.println("[1] View Equipment");
             System.out.println("[2] Rent Equipment");
-            System.out.println("[3] Exit");
+            System.out.println("[3] Cancel Rent");
+            System.out.println("[4] Exit");
             System.out.println("==============================");
 
             System.out.print("Enter your choice: ");
@@ -49,14 +50,18 @@ public class RentalApp {
                     break;
 
                 case 3:
-                    System.out.println("Thank you for choosing SnapRent!");
+                    cancelRent();
+                    break;
+
+                case 4:
+                    System.out.println("Thank you for using SnapRent! Goodbless you!");
                     break;
 
                 default:
                     System.out.println("Invalid choice!");
             }
 
-        } while (choice != 3);
+        } while (choice != 4);
 
         scanner.close();
     }
@@ -84,22 +89,23 @@ public class RentalApp {
 
         System.out.println("\n========== RENT EQUIPMENT ==========");
 
-        System.out.print("Enter Equipment ID: ");
-        String id = scanner.nextLine().trim();
-
         Equipment selectedEquipment = null;
 
-        for (Equipment item : equipmentList) {
+        while (selectedEquipment == null) {
+            System.out.print("Enter Equipment ID to rent: ");
+            String id = scanner.nextLine().trim();
 
-            if (item.getId().equalsIgnoreCase(id)) {
-                selectedEquipment = item;
-                break;
+            for (Equipment item : equipmentList) {
+
+                if (item.getId().equalsIgnoreCase(id)) {
+                    selectedEquipment = item;
+                    break;
+                }
             }
-        }
 
-        if (selectedEquipment == null) {
-            System.out.println("Equipment ID not found!");
-            return;
+            if (selectedEquipment == null) {
+                System.out.println("Equipment ID not found! Please try again.");
+            }
         }
 
         if (!selectedEquipment.isAvailable()) {
@@ -107,23 +113,26 @@ public class RentalApp {
             return;
         }
 
-        System.out.print("Enter number of rental days: ");
+        int days = 0;
 
-        String inputDays = scanner.nextLine().trim();
+        while (days < 1) {
 
-        int days;
+            System.out.print("Enter number of rental days: ");
 
-        try {
-            days = Integer.parseInt(inputDays);
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid input! Please enter a whole number.");
-            return;
+            String inputDays = scanner.nextLine().trim();
+
+            try {
+                days = Integer.parseInt(inputDays);
+
+                if (days < 1) {
+                    System.out.println("Rental days must be at least 1. Please try again.");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a whole number.");
+            }
         }
 
-        if (days < 1) {
-            System.out.println("Rental days must be at least 1.");
-            return;
-        }
 
         Rentable rentable = selectedEquipment;
         rentable.rent(days);
@@ -138,6 +147,45 @@ public class RentalApp {
             extraCharge,
             totalFee
         );
+    }
+
+    public static void cancelRent() {
+
+        System.out.println("\n========== CANCEL RENT ==========");
+
+        Equipment selectedEquipment = null;
+
+        while (selectedEquipment == null) {
+            System.out.print("Enter Equipment ID to cancel rent: ");
+            String id = scanner.nextLine().trim();
+
+            for (Equipment item : equipmentList) {
+
+                if (item.getId().equalsIgnoreCase(id)) {
+                    selectedEquipment = item;
+                    break;
+                }
+            }
+
+            if (selectedEquipment == null) {
+                System.out.println("Equipment ID not found! Please try again.");
+            }
+        }
+
+        if (selectedEquipment.isAvailable()) {
+            System.out.println("This equipment is not currently rented.");
+            return;
+        }
+
+        if (selectedEquipment.isAvailable()) {
+            System.out.println("This equipment is not currently rented.");
+            return;
+        }
+
+        Rentable rentable = selectedEquipment;
+        rentable.returnItem();
+
+        System.out.println("Rental for " + selectedEquipment.getName() + " has been successfully canceled.");
     }
 
     public static void displayRentalSummary(
