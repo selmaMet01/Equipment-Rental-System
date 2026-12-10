@@ -19,7 +19,7 @@ public class RentalApp {
         do {
 
             System.out.println("\n==============================");
-            System.out.println("WELCOME TO SNAPRENT");
+            System.out.println("      WELCOME TO SNAPRENT");
             System.out.println("================================");
             System.out.println("[1] View Equipment");
             System.out.println("[2] Rent Equipment");
