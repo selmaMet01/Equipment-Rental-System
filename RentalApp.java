@@ -1,4 +1,3 @@
-
 import java.util.Scanner;
 
 public class RentalApp {
@@ -170,11 +169,6 @@ public class RentalApp {
             if (selectedEquipment == null) {
                 System.out.println("Equipment ID not found! Please try again.");
             }
-        }
-
-        if (selectedEquipment.isAvailable()) {
-            System.out.println("This equipment is not currently rented.");
-            return;
         }
 
         if (selectedEquipment.isAvailable()) {
